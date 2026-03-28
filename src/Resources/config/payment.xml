@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<payment-methods xmlns="http://shopware.com/schema/payment"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="http://shopware.com/schema/payment http://shopware.com/schema/payment/payment-1.0.xsd">
+
+    <payment-method id="kevin-wechat-payment"
+                     handler="Kevin\WeChatPayment\Payment\WeChatPaymentHandler"
+                     name="WeChat Pay"
+                     description="Pay via WeChat Pay"
+                     plugin-version="1.0.0"
+                     media-id=""
+                     after-order-enabled="false">
+        <translations>
+            <translation languageCode="zh-CN">
+                <name>微信支付</name>
+                <description>通过微信安全支付</description>
+            </translation>
+            <translation languageCode="en-GB">
+                <name>WeChat Pay</name>
+                <description>Pay securely via WeChat Pay</description>
+            </translation>
+        </translations>
+    </payment-method>
+
+</payment-methods>

@@ -1,0 +1,52 @@
+{% sw_extends '@Storefront/storefront/page/checkout/finish.html.twig' %}
+
+{% block checkout_finish_content %}
+    {{ parent() }}
+
+    {% if order.transactions|last.paymentMethod.handledBy == 'kevin-wechat-payment' %}
+        <div class="wechat-payment-container mt-4 p-4 border rounded">
+            <h5>{{ "wechatPayment.qrTitle"|trans }}</h5>
+            <p class="text-muted">{{ "wechatPayment.qrHint"|trans }}</p>
+            <div id="wechat-qrcode" class="my-3 d-flex justify-content-center"></div>
+            <div class="wechat-status-text mt-2">
+                <span class="spinner-border spinner-border-sm text-primary me-2" role="status"></span>
+                {{ "wechatPayment.waiting"|trans }}
+            </div>
+        </div>
+
+        {% block wechat_payment_javascript %}
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // 如果需要引入qrcode库，请确保它已加载
+                    if (typeof QRCode !== 'undefined') {
+                        // TODO: 从session读取code_url
+                        const codeUrl = '{{ app.request.session.get('wechat_qrcode_url') }}';
+                        if (codeUrl) {
+                            new QRCode(document.getElementById('wechat-qrcode'), {
+                                text: codeUrl,
+                                width: 256,
+                                height: 256,
+                            });
+                        }
+                    }
+
+                    // 轮询订单状态，支付成功后跳转
+                    function pollOrderStatus() {
+                        fetch('{{ path('frontend.order.polling', {orderId: order.id}) }}')
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.state === 'paid') {
+                                    location.reload();
+                                } else {
+                                    setTimeout(pollOrderStatus, 3000);
+                                }
+                            })
+                            .catch(() => setTimeout(pollOrderStatus, 5000));
+                    }
+
+                    setTimeout(pollOrderStatus, 3000);
+                });
+            </script>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

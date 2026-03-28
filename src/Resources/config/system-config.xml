@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns="http://schemas.shopware.com/admin-system-config"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.shopware.com/admin-system-config http://schemas.shopware.com/admin-system-config/system-config-1.0.xsd">
+
+    <card>
+        <title>KevinWeChatPayment.config.title</title>
+        <description>KevinWeChatPayment.config.description</description>
+
+        <input-field type="bool">
+            <name>sandboxMode</name>
+            <label>KevinWeChatPayment.config.sandboxMode</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>appId</name>
+            <label>KevinWeChatPayment.config.appId</label>
+            <placeholder>wx1234567890abcdef</placeholder>
+            <required>true</required>
+        </input-field>
+
+        <input-field type="text">
+            <name>mchId</name>
+            <label>KevinWeChatPayment.config.mchId</label>
+            <placeholder>1234567890</placeholder>
+            <required>true</required>
+        </input-field>
+
+        <input-field type="text">
+            <name>apiKey</name>
+            <label>KevinWeChatPayment.config.apiKey</label>
+            <placeholder>API密钥v2</placeholder>
+            <required>false</required>
+        </input-field>
+
+        <input-field type="text">
+            <name>apiV3Key</name>
+            <label>KevinWeChatPayment.config.apiV3Key</label>
+            <placeholder>API密钥v3</placeholder>
+            <required>true</required>
+        </input-field>
+
+        <input-field type="text">
+            <name>certPath</name>
+            <label>KevinWeChatPayment.config.certPath</label>
+            <placeholder>/path/to/apiclient_cert.pem</placeholder>
+            <required>true</required>
+        </input-field>
+
+        <input-field type="text">
+            <name>keyPath</name>
+            <label>KevinWeChatPayment.config.keyPath</label>
+            <placeholder>/path/to/apiclient_key.pem</placeholder>
+            <required>true</required>
+        </input-field>
+    </card>
+
+</config>

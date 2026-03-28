@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults public="true" autowire="true" autoconfigure="true"/>
+
+        <service id="Kevin\WeChatPayment\Payment\WeChatPaymentHandler">
+            <argument type="service" id="Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStateHandler"/>
+            <argument type="service" id="Kevin\WeChatPayment\Service\WeChatPayService"/>
+            <argument type="service" id="router"/>
+            <argument type="service" id="Shopware\Storefront\Controller\ErrorController"/>
+        </service>
+
+        <service id="Kevin\WeChatPayment\Service\WeChatPayService">
+            <argument type="service" id="logger"/>
+            <argument>%env(WECHAT_PAYMENT_APP_ID)%</argument>
+            <argument>%env(WECHAT_PAYMENT_MCH_ID)%</argument>
+            <argument>%env(WECHAT_PAYMENT_API_KEY)%</argument>
+            <argument>%env(WECHAT_PAYMENT_API_V3_KEY)%</argument>
+            <argument>%env(WECHAT_PAYMENT_CERT_PATH)%</argument>
+            <argument>%env(WECHAT_PAYMENT_KEY_PATH)%</argument>
+            <argument>%env(bool:WECHAT_PAYMENT_SANDBOX)%</argument>
+        </service>
+
+        <service id="Kevin\WeChatPayment\Controller\WeChatWebhookController">
+            <argument type="service" id="Kevin\WeChatPayment\Service\WeChatPayService"/>
+            <argument type="service" id="shopware.repository.order"></argument>
+            <argument type="service" id="shopware.repository.order_transaction"></argument>
+            <argument type="service" id="Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStateHandler"/>
+            <argument type="service" id="logger"/>
+            <argument>%env(WECHAT_PAYMENT_WECHAT_CERT_PATH)%</argument>
+            <argument>%env(WECHAT_PAYMENT_API_V3_KEY)%</argument>
+        </service>
+
+        <service id="Kevin\WeChatPayment\Subscriber\RefundSubscriber" tags="kernel.event_subscriber">
+            <argument type="service" id="Kevin\WeChatPayment\Service\WeChatPayService"/>
+            <argument type="service" id="logger"/>
+        </service>
+    </services>
+</container>

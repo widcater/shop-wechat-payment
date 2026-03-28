@@ -1,0 +1,39 @@
+{
+    "name": "kevin/wechat-payment",
+    "description": "WeChat Pay payment gateway for Shopware 6",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kevin",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "shopware/core": "~6.4.0 || ~6.5.0 || ~6.6.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Kevin\\WeChatPayment\\KevinWeChatPayment",
+        "label": {
+            "zh-CN": "微信支付",
+            "en-GB": "WeChat Pay"
+        },
+        "description": {
+            "zh-CN": "集成微信支付到 Shopware 6",
+            "en-GB": "Integrate WeChat Pay into Shopware 6"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Kevin\\WeChatPayment\\": "src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true,
+            "shopware/platform-plugin": true
+        }
+    }
+}
